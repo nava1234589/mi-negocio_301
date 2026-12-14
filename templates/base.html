@@ -1,3 +1,4 @@
+
 {% load static %}
 <!DOCTYPE html>
 <html lang="es">
@@ -9,11 +10,14 @@
 
     <link rel="stylesheet" href="{% static 'css/styles.css' %}">
 </head>
+
 <body>
 
-<header class="site-header">
+<header class="site-header no-print">
+
     <a class="brand" href="{% url 'inicio' %}">
         <span class="brand-icon">✿</span>
+
         <span>
             Papelería <strong>Momita</strong>
             <small>Creatividad en cada detalle</small>
@@ -21,12 +25,17 @@
     </a>
 
     <nav class="main-nav">
+
         <a href="{% url 'inicio' %}">Inicio</a>
+
         <a href="{% url 'lista_productos' %}">Productos</a>
+
         <a href="{% url 'lista_categorias' %}">Categorías</a>
+
         <a href="{% url 'lista_clientes' %}">Clientes</a>
 
         {% if user.is_authenticated %}
+
             <a href="{% url 'dashboard' %}">Panel</a>
 
             <span class="user-name">
@@ -35,26 +44,38 @@
 
             <form action="{% url 'logout' %}" method="post">
                 {% csrf_token %}
+
                 <button class="btn btn-outline" type="submit">
                     Cerrar sesión
                 </button>
             </form>
+
         {% else %}
+
             <a href="{% url 'login' %}">Iniciar sesión</a>
+
         {% endif %}
+
     </nav>
+
 </header>
 
 <main class="container">
 
     {% if messages %}
-        <ul class="messages">
+
+        <ul class="messages no-print">
+
             {% for message in messages %}
+
                 <li class="message {{ message.tags }}">
                     {{ message }}
                 </li>
+
             {% endfor %}
+
         </ul>
+
     {% endif %}
 
     {% block content %}
@@ -62,17 +83,26 @@
 
 </main>
 
-<footer class="site-footer">
-    💜 Papelería Momita · Hecho con creatividad y cariño
+<footer class="site-footer no-print">
+    <p>
+        💜 Papelería Momita · Hecho con creatividad y cariño
+    </p>
+    <p>
+        © {% now "Y" %} Papelería Momita. Todos los derechos reservados.
+    </p>
 </footer>
 
 <script>
     document.querySelectorAll('form[data-confirm]').forEach(function(form) {
+
         form.addEventListener('submit', function(event) {
+
             if (!confirm(form.dataset.confirm)) {
                 event.preventDefault();
             }
+
         });
+
     });
 </script>
 
