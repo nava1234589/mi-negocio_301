@@ -336,3 +336,180 @@ input[type=checkbox] {
         padding: 9px 12px;
     }
 }
+
+/* =========================================
+   ESTILOS GENERALES DE IMPRESIÓN
+   PAPELERÍA MOMITA
+========================================= */
+
+/* Encabezado y botones de las páginas */
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+/* Ocultar encabezado de impresión en pantalla */
+.print-only {
+    display: none;
+}
+
+/* Estilo de tablas */
+.tabla-imprimible {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+/* =========================================
+   CONFIGURACIÓN PARA IMPRIMIR
+========================================= */
+
+@media print {
+
+    /* Configuración de la hoja */
+    @page {
+        size: A4 portrait;
+        margin: 1.5cm;
+    }
+
+    /* Ocultar elementos innecesarios */
+    .site-header,
+    .site-footer,
+    .main-nav,
+    .actions,
+    .btn,
+    .messages,
+    .breadcrumb,
+    .no-print {
+        display: none !important;
+    }
+
+    /* Fondo y texto */
+    html,
+    body {
+        background: white !important;
+        color: black !important;
+        font-family: Arial, sans-serif !important;
+        font-size: 11pt !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    /* Contenedor principal */
+    .container {
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    /* Tarjetas */
+    .card {
+        width: 100% !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        border: none !important;
+        box-shadow: none !important;
+        background: white !important;
+    }
+
+    /* Encabezado de impresión */
+    .print-only {
+        display: block !important;
+        text-align: center;
+        margin-bottom: 25px;
+        padding-bottom: 12px;
+        border-bottom: 2px solid #8e44ad;
+    }
+
+    .print-only h2 {
+        color: #8e44ad !important;
+        font-size: 22pt;
+        margin-bottom: 5px;
+    }
+
+    .print-only h3 {
+        color: #333 !important;
+        font-size: 15pt;
+        margin: 5px 0;
+    }
+
+    .print-only p {
+        font-size: 9pt;
+        color: #555 !important;
+    }
+
+    /* Tablas */
+    table,
+    .tabla-imprimible {
+        width: 100% !important;
+        border-collapse: collapse !important;
+        font-size: 9pt !important;
+        box-shadow: none !important;
+        border: 1px solid #333 !important;
+    }
+
+    /* Encabezados de tabla */
+    table thead th {
+        background: #eadcf8 !important;
+        color: #333 !important;
+        font-weight: bold !important;
+        border: 1px solid #555 !important;
+        padding: 9px 6px !important;
+        text-align: left;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    /* Celdas */
+    table td {
+        border: 1px solid #777 !important;
+        padding: 8px 6px !important;
+        color: black !important;
+        background: white !important;
+        vertical-align: middle;
+    }
+
+    /* Filas */
+    table tr {
+        page-break-inside: avoid;
+    }
+
+    /* Evitar cortes en elementos */
+    img {
+        page-break-inside: avoid;
+        max-width: 100%;
+    }
+
+    /* Títulos */
+    h1,
+    h2,
+    h3 {
+        color: black !important;
+    }
+
+    /* Evitar sombras y efectos */
+    * {
+        box-shadow: none !important;
+        text-shadow: none !important;
+    }
+
+    /* Repetir encabezado de tabla en páginas nuevas */
+    thead {
+        display: table-header-group;
+    }
+
+    tfoot {
+        display: table-footer-group;
+    }
+
+}
