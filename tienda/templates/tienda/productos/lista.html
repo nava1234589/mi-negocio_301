@@ -1,47 +1,50 @@
+
 {% extends 'base.html' %}
 
 {% block title %}Productos | Papelería Momita{% endblock %}
 
 {% block content %}
 
-<div class="page-header">
-    <h1>Productos</h1>
-
-    <div class="actions no-print">
-
-        <a href="{% url 'producto_create' %}" class="btn btn-primary">
-            + Nuevo producto
-        </a>
-
-        <button type="button" class="btn btn-secondary" onclick="window.print()">
-            🖨 Imprimir
-        </button>
-
-    </div>
-</div>
-
-<!-- Encabezado solo visible al imprimir -->
-<div class="print-only">
-    <h2>Papelería Momita</h2>
-    <h3>Catálogo de Productos</h3>
-    <p>Generado el {% now "d/m/Y H:i" %}</p>
-</div>
-
 <div class="card">
 
-    <p class="breadcrumb">Inicio / Productos</p>
+    <p class="breadcrumb no-print">Inicio / Productos</p>
 
-    <div class="page-heading">
+    <div class="page-heading page-header">
+
         <h2>💜 Lista de Productos</h2>
 
-        <a href="{% url 'crear_producto' %}"
-           class="btn btn-primary">
-            + Nuevo Producto
-        </a>
+        <div class="actions no-print">
+
+            <a href="{% url 'crear_producto' %}"
+               class="btn btn-primary">
+                + Nuevo Producto
+            </a>
+
+            <button type="button"
+                    class="btn btn-secondary"
+                    onclick="window.print()">
+                🖨 Imprimir
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- Encabezado exclusivo para impresión -->
+    <div class="print-only">
+
+        <h2>Papelería Momita</h2>
+
+        <h3>Catálogo de Productos</h3>
+
+        <p>Generado el {% now "d/m/Y H:i" %}</p>
+
     </div>
 
     <div class="table-wrap">
-        <table>
+
+        <table class="tabla-imprimible">
+
             <thead>
                 <tr>
                     <th>ID</th>
@@ -50,17 +53,24 @@
                     <th>Stock</th>
                     <th>Categoría</th>
                     <th>Activo</th>
-                    <th>Acciones</th>
+                    <th class="no-print">Acciones</th>
                 </tr>
             </thead>
 
             <tbody>
+
                 {% for producto in productos %}
+
                 <tr>
+
                     <td>{{ producto.id }}</td>
+
                     <td>{{ producto.nombre }}</td>
+
                     <td>${{ producto.precio }}</td>
+
                     <td>{{ producto.stock }}</td>
+
                     <td>{{ producto.categoria.nombre }}</td>
 
                     <td>
@@ -71,7 +81,8 @@
                         {% endif %}
                     </td>
 
-                    <td>
+                    <td class="no-print">
+
                         <a href="{% url 'editar_producto' producto.pk %}"
                            class="btn btn-warning">
                             Editar
@@ -81,10 +92,13 @@
                            class="btn btn-danger">
                             Eliminar
                         </a>
+
                     </td>
+
                 </tr>
 
                 {% empty %}
+
                 <tr>
                     <td colspan="7">
                         <div class="empty-state">
@@ -92,9 +106,13 @@
                         </div>
                     </td>
                 </tr>
+
                 {% endfor %}
+
             </tbody>
+
         </table>
+
     </div>
 
 </div>
