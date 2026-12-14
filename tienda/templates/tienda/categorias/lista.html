@@ -1,39 +1,23 @@
-
 {% extends 'base.html' %}
-
 {% block title %}Categorías - Papelería Momita{% endblock %}
-
 {% block content %}
-
 <div class="page-header">
-
     <h1>Lista de Categorías</h1>
-
     <div class="actions no-print">
-
         <a href="{% url 'crear_categoria' %}" class="btn btn-success">
             + Nueva Categoría
         </a>
-
         <button type="button" class="btn btn-secondary" onclick="window.print()">
             🖨 Imprimir
         </button>
-
     </div>
-
 </div>
-
 <!-- Encabezado visible solamente al imprimir -->
 <div class="print-only">
-
     <h2>Papelería Momita</h2>
-
     <h3>Catálogo de Categorías</h3>
-
     <p>Generado el {% now "d/m/Y H:i" %}</p>
-
 </div>
-
 <div class="card">
     <table class="tabla-imprimible">
         <thead>
@@ -48,40 +32,27 @@
             {% for categoria in categorias %}
             <tr>
                 <td>{{ categoria.id }}</td>
-
                 <td>{{ categoria.nombre }}</td>
-
                 <td>{{ categoria.descripcion|default:"-" }}</td>
-
                 <td class="no-print">
-
                     <a href="{% url 'editar_categoria' categoria.pk %}"
                        class="btn btn-warning">
                         Editar
                     </a>
-
                     <a href="{% url 'eliminar_categoria' categoria.pk %}"
                        class="btn btn-danger">
                         Eliminar
                     </a>
-
                 </td>
             </tr>
-
             {% empty %}
-
             <tr>
                 <td colspan="4">
                     No hay categorías registradas.
                 </td>
             </tr>
-
             {% endfor %}
-
         </tbody>
-
     </table>
-
 </div>
-
 {% endblock %}
